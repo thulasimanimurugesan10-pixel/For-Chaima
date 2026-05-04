@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#fef6ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>For Chaima ✨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;1,9..144,500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fef6ec;
+    --ink: #2a1810;
+    --rose: #e85d75;
+    --rose-deep: #b8324b;
+    --rose-soft: #f5a3b3;
+    --peach: #f4a261;
+    --plum: #8b3a62;
+    --cream: #fff9f0;
+    --gold: #c89764;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Fraunces', serif;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(232, 93, 117, 0.12) 0%, transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(244, 162, 97, 0.15) 0%, transparent 45%),
+      radial-gradient(circle at 50% 50%, rgba(139, 58, 98, 0.04) 0%, transparent 60%);
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    opacity: 0.18;
+    pointer-events: none;
+    z-index: 100;
+    mix-blend-mode: multiply;
+  }
+
+  .screen {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+    position: relative;
+  }
+
+  .screen.active {
+    display: flex;
+    animation: fadeIn 0.6s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--plum);
+    margin-bottom: 16px;
+    opacity: 0.75;
+    text-align: center;
+  }
+
+  .title {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: clamp(2.2rem, 11vw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-align: center;
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+
+  .title .accent {
+    color: var(--rose);
+    font-weight: 700;
+    font-style: italic;
+  }
+
+  .subtitle {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--ink);
+    opacity: 0.5;
+    text-align: center;
+    margin-bottom: 36px;
+    letter-spacing: 0.05em;
+  }
+
+  /* Compliment card — phone-sized */
+  .card {
+    background: var(--cream);
+    border: 1.5px solid var(--ink);
+    border-radius: 4px;
+    padding: 44px 24px 36px;
+    max-width: 100%;
+    width: 100%;
+    position: relative;
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .card-rose {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+  }
+
+  .card-rose.tl { top: -14px; left: -14px; transform: rotate(-15deg); }
+  .card-rose.br { bottom: -14px; right: -14px; transform: rotate(165deg); }
+
+  .card-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--plum);
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .compliment {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(1.2rem, 5.5vw, 1.7rem);
+    line-height: 1.4;
+    text-align: center;
+    color: var(--ink);
+    min-height: 130px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.25s ease;
+    padding: 0 4px;
+  }
+
+  .compliment.fading { opacity: 0; }
+
+  .counter {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--plum);
+    text-align: center;
+    margin-top: 22px;
+    opacity: 0.6;
+  }
+
+  .progress {
+    display: flex;
+    gap: 9px;
+    justify-content: center;
+    margin-top: 14px;
+  }
+
+  .progress-petal {
+    width: 9px;
+    height: 13px;
+    background: var(--rose-soft);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    opacity: 0.4;
+    transition: all 0.4s ease;
+  }
+
+  .progress-petal.filled {
+    background: var(--rose);
+    opacity: 1;
+    transform: scale(1.15);
+  }
+
+  /* Big, thumb-friendly button */
+  .btn {
+    margin-top: 32px;
+    background: var(--rose);
+    color: var(--cream);
+    border: 1.5px solid var(--ink);
+    padding: 18px 36px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 4px;
+    box-shadow: 4px 4px 0 var(--ink);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+    min-height: 56px;
+    min-width: 200px;
+    touch-action: manipulation;
+  }
+
+  .btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--ink);
+    background: var(--plum);
+  }
+
+  /* Floating roses — mobile only shows top corners */
+  .deco-rose {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.45;
+  }
+
+  .deco-rose.r1 { top: 4%; left: 4%; width: 42px; animation: drift 12s ease-in-out infinite; }
+  .deco-rose.r2 { top: 8%; right: 5%; width: 38px; animation: drift 14s ease-in-out infinite 1.5s; }
+  .deco-rose.r3 { bottom: 6%; left: 5%; width: 40px; animation: drift 13s ease-in-out infinite 0.8s; }
+  .deco-rose.r4 { bottom: 9%; right: 4%; width: 42px; animation: drift 15s ease-in-out infinite 2s; }
+
+  @keyframes drift {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(6px, -12px) rotate(8deg); }
+  }
+
+  /* Falling petals */
+  .petal {
+    position: fixed;
+    top: -30px;
+    width: 16px;
+    height: 22px;
+    background: linear-gradient(135deg, var(--rose-soft), var(--rose));
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    pointer-events: none;
+    z-index: 50;
+    animation: petalFall linear forwards;
+  }
+
+  @keyframes petalFall {
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 0.9; }
+    100% { transform: translate(var(--drift, 60px), 110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* Loading screen */
+  #screen-loading .compliment {
+    font-size: clamp(1.3rem, 5vw, 1.8rem);
+  }
+
+  .dots {
+    display: inline-flex;
+    gap: 9px;
+    margin-top: 22px;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .dot {
+    width: 8px;
+    height: 12px;
+    background: var(--rose);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: petalBounce 1.3s ease-in-out infinite;
+  }
+
+  .dot:nth-child(2) { animation-delay: 0.2s; background: var(--rose-soft); }
+  .dot:nth-child(3) { animation-delay: 0.4s; background: var(--rose-deep); }
+
+  @keyframes petalBounce {
+    0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.4; }
+    50% { transform: translateY(-12px) rotate(15deg); opacity: 1; }
+  }
+
+  /* Reveal */
+  #screen-reveal {
+    background: linear-gradient(135deg, #2a0e16 0%, #4a1525 50%, #6b1d33 100%);
+    color: var(--cream);
+  }
+
+  #screen-reveal::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(232, 93, 117, 0.28) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(244, 162, 97, 0.18) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .reveal-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .reveal-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.36em;
+    text-transform: uppercase;
+    color: var(--peach);
+    margin-bottom: 22px;
+    opacity: 0;
+    animation: revealUp 0.8s ease-out 0.3s forwards;
+    text-align: center;
+  }
+
+  .reveal-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-style: italic;
+    font-size: clamp(1.9rem, 8vw, 3.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-align: center;
+    margin-bottom: 28px;
+    color: var(--cream);
+    opacity: 0;
+    animation: revealUp 1s ease-out 0.6s forwards;
+  }
+
+  .reveal-title .accent {
+    color: var(--rose-soft);
+    font-weight: 500;
+  }
+
+  .reveal-message {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(0.98rem, 4.2vw, 1.2rem);
+    line-height: 1.7;
+    max-width: 100%;
+    text-align: center;
+    color: var(--cream);
+    opacity: 0;
+    animation: revealUp 1s ease-out 1.1s forwards;
+    margin-bottom: 32px;
+    padding: 0 4px;
+  }
+
+  .reveal-message em {
+    color: var(--peach);
+    font-weight: 500;
+    font-style: italic;
+  }
+
+  .reveal-signature {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--peach);
+    opacity: 0;
+    animation: revealUp 1s ease-out 1.6s forwards;
+    text-align: center;
+  }
+
+  @keyframes revealUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal-frame {
+    position: absolute;
+    inset: 16px;
+    border: 1px solid rgba(244, 162, 97, 0.4);
+    border-radius: 4px;
+    pointer-events: none;
+    opacity: 0;
+    animation: revealUp 1.2s ease-out 0.2s forwards;
+  }
+
+  .reveal-rose {
+    width: 60px;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: revealUp 1s ease-out 0.4s forwards;
+  }
+
+  .reveal-petal {
+    position: absolute;
+    top: -40px;
+    width: 20px;
+    height: 26px;
+    background: linear-gradient(135deg, var(--rose-soft), var(--rose-deep));
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    pointer-events: none;
+    animation: revealPetalFall linear forwards;
+    z-index: 1;
+  }
+
+  @keyframes revealPetalFall {
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 0.85; }
+    100% { transform: translate(var(--drift, 60px), 110vh) rotate(540deg); opacity: 0; }
+  }
+
+  .replay {
+    margin-top: 32px;
+    background: transparent;
+    color: var(--peach);
+    border: 1px solid var(--peach);
+    padding: 14px 28px;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 4px;
+    opacity: 0;
+    animation: revealUp 1s ease-out 2s forwards;
+    transition: background 0.2s ease, color 0.2s ease;
+    position: relative;
+    z-index: 3;
+    min-height: 48px;
+    touch-action: manipulation;
+  }
+
+  .replay:active {
+    background: var(--peach);
+    color: #2a0e16;
+  }
+
+  /* Music toggle — bigger for thumb */
+  .music-toggle {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    background: rgba(255, 249, 240, 0.92);
+    border: 1.5px solid var(--ink);
+    color: var(--rose-deep);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    z-index: 200;
+    transition: transform 0.2s ease, background 0.3s ease;
+    box-shadow: 3px 3px 0 var(--ink);
+    touch-action: manipulation;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .music-toggle:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--ink);
+    background: var(--rose);
+    color: var(--cream);
+  }
+
+  .music-toggle.playing {
+    background: var(--rose);
+    color: var(--cream);
+  }
+
+  /* Tablet & up */
+  @media (min-width: 600px) {
+    .card { padding: 56px 40px; max-width: 560px; }
+    .card-rose { width: 44px; height: 44px; }
+    .card-rose.tl { top: -18px; left: -18px; }
+    .card-rose.br { bottom: -18px; right: -18px; }
+    .deco-rose.r1, .deco-rose.r3 { width: 60px; }
+    .deco-rose.r2, .deco-rose.r4 { width: 55px; }
+    .reveal-frame { inset: 24px; }
+    .reveal-rose { width: 70px; }
+  }
+</style>
+</head>
+<body>
+
+<button class="music-toggle" id="music-btn" title="Play music" aria-label="Toggle music">♪</button>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="rose-svg" viewBox="0 0 100 100">
+      <path d="M 50 50 Q 48 70 50 90" stroke="#6b8e5a" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M 50 65 Q 38 60 32 70 Q 42 72 50 68" fill="#6b8e5a" opacity="0.85"/>
+      <path d="M 50 75 Q 62 72 68 82 Q 58 84 50 78" fill="#6b8e5a" opacity="0.85"/>
+      <path d="M 50 50 Q 30 38 32 22 Q 44 18 50 28 Q 56 18 68 22 Q 70 38 50 50 Z" fill="#b8324b"/>
+      <path d="M 50 48 Q 36 42 38 30 Q 46 28 50 34 Q 54 28 62 30 Q 64 42 50 48 Z" fill="#e85d75"/>
+      <path d="M 50 46 Q 42 42 44 35 Q 48 34 50 38 Q 52 34 56 35 Q 58 42 50 46 Z" fill="#f5a3b3"/>
+      <circle cx="50" cy="40" r="3" fill="#2a1810"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ SCREEN 1 ============ -->
+<section class="screen active" id="screen-generator">
+  <svg class="deco-rose r1"><use href="#rose-svg"/></svg>
+  <svg class="deco-rose r2"><use href="#rose-svg"/></svg>
+  <svg class="deco-rose r3"><use href="#rose-svg"/></svg>
+  <svg class="deco-rose r4"><use href="#rose-svg"/></svg>
+
+  <div class="eyebrow">— una sorpresa para ti —</div>
+  <h1 class="title">Hola, <span class="accent">Chaima</span></h1>
+  <p class="subtitle">[ tap the button. confianza. ]</p>
+
+  <div class="card">
+    <svg class="card-rose tl"><use href="#rose-svg"/></svg>
+    <svg class="card-rose br"><use href="#rose-svg"/></svg>
+
+    <div class="card-label">⟡  petal n°<span id="num">001</span>  ⟡</div>
+    <div class="compliment" id="compliment">loading something nice about you…</div>
+    <div class="counter" id="counter">tap below to begin</div>
+    <div class="progress" id="progress"></div>
+  </div>
+
+  <button class="btn" id="next-btn">tell me another →</button>
+</section>
+
+<!-- ============ SCREEN 2 ============ -->
+<section class="screen" id="screen-loading">
+  <div class="eyebrow">— un momento —</div>
+  <div class="card" style="text-align: center;">
+    <svg class="card-rose tl"><use href="#rose-svg"/></svg>
+    <svg class="card-rose br"><use href="#rose-svg"/></svg>
+    <div class="card-label">⟡  the last one  ⟡</div>
+    <div class="compliment">okay, hold on — there's something I actually mean…</div>
+    <div class="dots">
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCREEN 3 ============ -->
+<section class="screen" id="screen-reveal">
+  <div class="reveal-frame"></div>
+  <div class="reveal-content">
+    <svg class="reveal-rose"><use href="#rose-svg"/></svg>
+    <div class="reveal-eyebrow">— para ti, Chaima —</div>
+    <h1 class="reveal-title">
+      The world is a little<br>
+      <span class="accent">brighter</span> with you in it.
+    </h1>
+    <p class="reveal-message">
+      Not in a vague Instagram-quote way. In a real one.
+      <br><br>
+      You have this way of making people feel actually seen — like they matter, like
+      they're not just background characters in their own day. That's rare. Most
+      people don't even try; you do it without thinking.
+      <br><br>
+      <em>Whatever you're carrying right now, you're carrying it well.</em>
+      <br><br>
+      And you deserve someone to remind you of that — so consider this a website-shaped
+      reminder. Eres increíble, exactly as you are.
+    </p>
+    <div class="reveal-signature">— eres una flor —</div>
+    <button class="replay" id="replay-btn">↺  read it again</button>
+  </div>
+</section>
+
+<script>
+  const compliments = [
+    "If overthinking were an Olympic sport, you'd still somehow be charming about it.",
+    "You have main character energy and a supporting actress's humility. Confusing. Wonderful.",
+    "Your taste in things is suspiciously, annoyingly good. It's almost rude.",
+    "You're the plot twist in everyone else's boring day.",
+    "I'm convinced your group chats are funnier just because you're in them.",
+    "You laugh at your own jokes and somehow that makes them funnier. Sorcery.",
+    "You're proof that 'chaotic good' is a personality type and also a compliment.",
+    "Whatever room you walk into immediately becomes the better room. Sorry to the other rooms.",
+    "You're the reason 'you had to be there' was invented.",
+    "Your laugh probably has its own gravitational field. I have data.",
+    "You're the human equivalent of finding a fresh rose still wet with rain.",
+    "You're suspiciously lovely for a Tuesday. Or any day, honestly.",
+    "Talking to you feels like the first sip of coffee on a slow Sunday.",
+    "There's a specific kind of pretty that ruins a person's whole week. You. You're the kind.",
+    "I'd say you're one in a million but the math feels insulting."
+  ];
+
+  const generator = document.getElementById('screen-generator');
+  const loading = document.getElementById('screen-loading');
+  const reveal = document.getElementById('screen-reveal');
+  const complimentEl = document.getElementById('compliment');
+  const counterEl = document.getElementById('counter');
+  const progressEl = document.getElementById('progress');
+  const numEl = document.getElementById('num');
+  const btn = document.getElementById('next-btn');
+  const replayBtn = document.getElementById('replay-btn');
+  const musicBtn = document.getElementById('music-btn');
+
+  const TOTAL = 5;
+  let count = 0;
+  let pool = [...compliments];
+
+  function buildProgress() {
+    progressEl.innerHTML = '';
+    for (let i = 0; i < TOTAL; i++) {
+      const p = document.createElement('span');
+      p.className = 'progress-petal';
+      progressEl.appendChild(p);
+    }
+  }
+  buildProgress();
+
+  function pickCompliment() {
+    if (pool.length === 0) pool = [...compliments];
+    const i = Math.floor(Math.random() * pool.length);
+    return pool.splice(i, 1)[0];
+  }
+
+  function dropPetal() {
+    const petal = document.createElement('div');
+    petal.className = 'petal';
+    petal.style.left = Math.random() * 100 + 'vw';
+    petal.style.setProperty('--drift', (Math.random() * 160 - 80) + 'px');
+    petal.style.animationDuration = (4 + Math.random() * 3) + 's';
+    petal.style.background = ['linear-gradient(135deg,#f5a3b3,#e85d75)','linear-gradient(135deg,#f5c6c0,#f5a3b3)','linear-gradient(135deg,#e85d75,#b8324b)'][Math.floor(Math.random()*3)];
+    document.body.appendChild(petal);
+    setTimeout(() => petal.remove(), 8000);
+  }
+
+  function showCompliment() {
+    count++;
+    complimentEl.classList.add('fading');
+
+    for (let i = 0; i < 5; i++) {
+      setTimeout(dropPetal, i * 70);
+    }
+
+    setTimeout(() => {
+      complimentEl.textContent = pickCompliment();
+      complimentEl.classList.remove('fading');
+      numEl.textContent = String(count).padStart(3, '0');
+
+      const petals = progressEl.querySelectorAll('.progress-petal');
+      petals.forEach((p, i) => {
+        if (i < count) p.classList.add('filled');
+      });
+
+      const remaining = TOTAL - count;
+      if (remaining > 0) {
+        counterEl.textContent = `${remaining} more petal${remaining === 1 ? '' : 's'} to go`;
+      } else {
+        counterEl.textContent = 'one last thing…';
+        btn.textContent = 'open the letter →';
+      }
+    }, 280);
+  }
+
+  function showScreen(screen) {
+    [generator, loading, reveal].forEach(s => s.classList.remove('active'));
+    screen.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function showerRevealPetals() {
+    for (let i = 0; i < 50; i++) {
+      setTimeout(() => {
+        const p = document.createElement('div');
+        p.className = 'reveal-petal';
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.setProperty('--drift', (Math.random() * 200 - 100) + 'px');
+        p.style.animationDuration = (4 + Math.random() * 4) + 's';
+        p.style.background = ['linear-gradient(135deg,#f5a3b3,#b8324b)','linear-gradient(135deg,#f5c6c0,#e85d75)','linear-gradient(135deg,#e85d75,#2a1810)'][Math.floor(Math.random()*3)];
+        reveal.appendChild(p);
+        setTimeout(() => p.remove(), 9000);
+      }, i * 90);
+    }
+  }
+
+  btn.addEventListener('click', () => {
+    if (count < TOTAL) {
+      showCompliment();
+    } else {
+      showScreen(loading);
+      setTimeout(() => {
+        showScreen(reveal);
+        showerRevealPetals();
+      }, 2400);
+    }
+  });
+
+  replayBtn.addEventListener('click', () => {
+    count = 0;
+    pool = [...compliments];
+    btn.textContent = 'tell me another →';
+    counterEl.textContent = 'tap below to begin';
+    complimentEl.textContent = 'loading something nice about you…';
+    numEl.textContent = '001';
+    buildProgress();
+    showScreen(generator);
+  });
+
+  // ============ LOVELY MUSIC ============
+  // Soft, dreamy, romantic — like a slow Spanish lullaby on nylon strings
+  // Uses gentle plucked tones in major chords with long sustain & reverb-like decay
+  let audioCtx = null;
+  let musicPlaying = false;
+  let musicTimeout = null;
+
+  // Soft, romantic chord progression: C - Am - F - G (the timeless one)
+  // Plus arpeggios played slowly and tenderly
+  const progression = [
+    // C major: C - E - G - C (high)
+    { notes: [261.63, 329.63, 392.00, 523.25], bass: 130.81 },
+    // A minor: A - C - E - A
+    { notes: [220.00, 261.63, 329.63, 440.00], bass: 110.00 },
+    // F major: F - A - C - F
+    { notes: [174.61, 220.00, 261.63, 349.23], bass: 87.31 },
+    // G major: G - B - D - G
+    { notes: [196.00, 246.94, 293.66, 392.00], bass: 98.00 }
+  ];
+
+  function softPluck(freq, when, duration = 2.5, volume = 0.06) {
+    if (!audioCtx) return;
+
+    // Two oscillators for warmth — fundamental + soft octave
+    const osc1 = audioCtx.createOscillator();
+    const osc2 = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    const filter = audioCtx.createBiquadFilter();
+
+    osc1.type = 'triangle';
+    osc1.frequency.value = freq;
+    osc2.type = 'sine';
+    osc2.frequency.value = freq * 2; // gentle octave shimmer
+
+    filter.type = 'lowpass';
+    filter.frequency.value = 1800;
+    filter.Q.value = 0.7;
+
+    // Slow, gentle envelope — like a soft pluck with long bloom
+    gain.gain.setValueAtTime(0, when);
+    gain.gain.linearRampToValueAtTime(volume, when + 0.08);
+    gain.gain.exponentialRampToValueAtTime(volume * 0.4, when + 0.4);
+    gain.gain.exponentialRampToValueAtTime(0.0001, when + duration);
+
+    const osc2Gain = audioCtx.createGain();
+    osc2Gain.gain.value = 0.3;
+
+    osc1.connect(filter);
+    osc2.connect(osc2Gain);
+    osc2Gain.connect(filter);
+    filter.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc1.start(when);
+    osc2.start(when);
+    osc1.stop(when + duration + 0.1);
+    osc2.stop(when + duration + 0.1);
+  }
+
+  function softBass(freq, when, duration = 3, volume = 0.04) {
+    if (!audioCtx) return;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    const filter = audioCtx.createBiquadFilter();
+
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+
+    filter.type = 'lowpass';
+    filter.frequency.value = 600;
+
+    gain.gain.setValueAtTime(0, when);
+    gain.gain.linearRampToValueAtTime(volume, when + 0.15);
+    gain.gain.exponentialRampToValueAtTime(0.0001, when + duration);
+
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc.start(when);
+    osc.stop(when + duration + 0.1);
+  }
+
+  function playChord(chord, startTime) {
+    // Play bass first
+    softBass(chord.bass, startTime, 4, 0.04);
+
+    // Then arpeggio: slow, expressive — each note ~0.5s apart
+    chord.notes.forEach((freq, i) => {
+      softPluck(freq, startTime + 0.2 + i * 0.5, 2.5, 0.055);
+    });
+
+    // A descending echo at the end for sweetness
+    const reversed = [...chord.notes].reverse();
+    reversed.slice(1, 3).forEach((freq, i) => {
+      softPluck(freq, startTime + 2.6 + i * 0.4, 1.8, 0.03);
+    });
+
+    return startTime + 4; // chord length in seconds
+  }
+
+  function startMusic() {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+
+    let chordIdx = 0;
+
+    function loop() {
+      if (!musicPlaying) return;
+      const now = audioCtx.currentTime;
+      playChord(progression[chordIdx % progression.length], now);
+      chordIdx++;
+      musicTimeout = setTimeout(loop, 4000);
+    }
+    loop();
+  }
+
+  function stopMusic() {
+    musicPlaying = false;
+    if (musicTimeout) clearTimeout(musicTimeout);
+  }
+
+  musicBtn.addEventListener('click', () => {
+    if (musicPlaying) {
+      stopMusic();
+      musicBtn.textContent = '♪';
+      musicBtn.classList.remove('playing');
+      musicBtn.title = 'Play music';
+    } else {
+      musicPlaying = true;
+      startMusic();
+      musicBtn.textContent = '♫';
+      musicBtn.classList.add('playing');
+      musicBtn.title = 'Stop music';
+    }
+  });
+
+  setTimeout(showCompliment, 500);
+</script>
+
+</body>
+</html>
